@@ -1,55 +1,75 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>SS3 Exam Welcome</title>
+  <title>SS3 First-Term Exam</title>
   <style>
     body {
+      margin: 0;
+      padding: 0;
       font-family: Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       height: 100vh;
-      background: url(pri.jpg) no-repeat center center;
+      background: url('pri.jpg') no-repeat center center fixed;
       background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
+
     .container {
-      background: #fff;
+      background: rgba(255, 255, 255, 0.9);
       padding: 30px;
       border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
       text-align: center;
+      width: 300px;
     }
-    input[type="text"] {
-      padding: 10px;
-      width: 80%;
+
+    input {
+      padding: 12px;
+      width: 90%;
       margin-bottom: 20px;
       border-radius: 5px;
       border: 1px solid #ccc;
-      font-size: 16px;
     }
+
     button {
-      padding: 10px 20px;
-      font-size: 16px;
-      border-radius: 5px;
-      border: none;
-      background-color: #4CAF50;
+      padding: 12px 20px;
+      background: #0077cc;
       color: white;
+      border: none;
+      border-radius: 5px;
       cursor: pointer;
-    }
-    button:hover {
-      background-color: #45a049;
+      font-size: 16px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h2>Welcome to the SS3 First Term Exam</h2>
-    <form action="https://docs.google.com/forms/d/e/1FAIpQLSei91egOT4ON2OPQr-yYO_JfdQg8F7vK1lZR5mgdxViN6i-wQ/formResponse" method="POST" target="_blank">
-      <input type="text" name="entry.138192739" placeholder="Enter Your Name" required>
-      <br>
-      <button type="submit">Start Exam</button>
-    </form>
-  </div>
+
+<div class="container">
+  <h2>SS3 First-Term Exam</h2>
+  <p>Enter Your Name</p>
+
+  <input type="text" id="studentName" placeholder="Type your name..." required>
+
+  <button onclick="startExam()">Start Exam</button>
+</div>
+
+<script>
+function startExam() {
+  let name = document.getElementById("studentName").value;
+
+  if (name.trim() === "") {
+    alert("Please enter your name before starting.");
+    return;
+  }
+
+  // ✅ Your actual Google Form with student name field
+  let formURL = "https://docs.google.com/forms/d/e/1FAIpQLSei91egOT4ON2OPQr-yYO_JfdQg8F7vK1lZR5mgdxViN6i-wQ/viewform?usp=pp_url&entry.138192739=" 
+                + encodeURIComponent(name);
+
+  window.location.href = formURL;
+}
+</script>
+
 </body>
 </html>
